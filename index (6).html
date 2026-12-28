@@ -1,0 +1,413 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RECORDS: jogo de palpites</title>
+<meta name="claude:search" content="Quiz de recordes com 10 perguntas e 20 segundos para cada palpite. Tem temas, partida ranqueada, treino solo, salas com amigos e estatísticas. Visual azul e dourado. Jogo de curiosidades feito por fãs.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#072159;--card:#0d2f7a;--fg:#fff;--gold:#f2c14e;--ink:#050b1c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1646a8,var(--bg) 60%) var(--bg);color:var(--fg);font:17px/1.5 Barlow,sans-serif;min-height:100vh}
+main{max-width:34rem;margin:auto;padding:20px}
+h1,h2,.n{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:1.05;margin:.3em 0}
+h1{font-size:5rem;color:var(--gold);text-align:center}h2{font-size:2rem}.n{font-size:3.6rem}
+.board{background:var(--ink);color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:16px;text-align:center;animation:pop .35s}
+.card{background:var(--card);border-radius:8px;padding:14px;margin-top:12px}
+input{width:100%;box-sizing:border-box;padding:12px;border:2px solid var(--gold);border-radius:8px;background:var(--ink);color:var(--fg);font:600 1.3rem Barlow,sans-serif;text-align:center;margin-top:10px}
+button{width:100%;margin-top:12px;padding:13px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--ink);font:600 1.1rem Barlow,sans-serif;cursor:pointer}
+button.alt{background:none;color:var(--gold)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-bottom:1px solid #ffffff26}
+.row span:first-child{overflow-wrap:anywhere}.first{background:var(--gold);color:var(--ink);font-weight:600;border-radius:6px}
+.bar{height:10px;background:var(--ink);border-radius:5px;margin:8px 0}.bar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:5px}
+a{color:var(--gold)}small{display:block;overflow-wrap:anywhere}
+.conf{position:fixed;top:-12px;width:9px;height:14px;animation:fall 2.2s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}@keyframes pop{from{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.conf{display:none}}
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23f2c14e' stroke-opacity='.14' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M30 25h44v18c0 32-44 32-44 0zM30 30H18c0 16 8 22 16 22M74 30h12c0 16-8 22-16 22M52 68v14M38 90h28v-8H38z'/%3E%3Cg transform='translate(160 40)'%3E%3Cpath d='M6 0l18 34M54 0L36 34M20 0l10 18L40 0'/%3E%3Ccircle cx='30' cy='54' r='22'/%3E%3Cpath d='M30 42l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/%3E%3C/g%3E%3Cpath transform='translate(80 160)' d='M50 12C36 0 16 0 0 6v52c16-6 36-6 50 6 14-12 34-12 50-6V6C84 0 64 0 50 12v52'/%3E%3C/svg%3E"),var(--bg)}header{background:var(--ink);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:2px solid var(--gold)}header b{font:800 1.6rem "Big Shoulders Display",sans-serif}header button{width:auto;margin:0;padding:4px 8px;border:0;background:none;color:var(--gold);font-size:.95rem}main{max-width:44rem}h1{text-align:left;font-size:clamp(3.2rem,11vw,5.5rem);color:#fff;text-shadow:0 0 24px var(--ink)}button{border-radius:14px}button.alt{background:var(--ink)}.card{border-radius:16px}
+main.wide{max-width:64rem}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:18px;margin-top:18px}
+.mode{border-radius:22px;padding:28px;border:2px solid #ffffff22;box-shadow:0 14px 30px #0006;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer;background:linear-gradient(135deg,#1d52d6,#06185c)}
+.mode.dark{background:#080d1d}.mode.gold{background:linear-gradient(135deg,#8a6313,#f6dc8b 45%,#b8861f);color:#1f1600;grid-column:1/-1}
+.mode:hover{transform:translateY(-6px);box-shadow:0 22px 40px #0008}.mode.sel{border-color:#fff;box-shadow:0 0 0 4px var(--gold)}
+.mode h2{margin:0;font-size:2.4rem}.av{display:flex;align-items:center;margin:14px 0}.av i{font-style:normal;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-right:-10px;border:2px solid var(--gold);font-size:1.3rem}.av span{margin-left:20px;font-size:.9rem}
+.mode button{width:auto;margin:6px 8px 0 0;padding:10px 18px;font-size:1rem}.mode button.alt{background:none;color:inherit;border-color:currentColor}.mode .link{display:block;border:0;background:none;color:inherit;text-decoration:underline;padding:6px 0;font-weight:400}
+.code{font:800 clamp(2.4rem,12vw,4rem) "Big Shoulders Display",sans-serif;letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:12px}.grid div{background:var(--card);border-radius:16px;padding:16px;text-align:center;border-top:4px solid var(--gold)}.grid b{display:block;font:800 2.6rem "Big Shoulders Display",sans-serif;color:var(--gold)}
+button,input,select{touch-action:manipulation;min-height:44px}select{width:100%;padding:10px;margin-top:8px;border-radius:12px;background:var(--ink);color:var(--fg);border:2px solid var(--gold);font:600 1rem Barlow,sans-serif}
+.at{display:flex;align-items:center;gap:8px}.at b{font-size:1.6rem;color:var(--gold);margin-top:10px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){header{padding:8px 12px}header button{padding:8px}main{padding:14px}.mode{padding:20px}.mode button:not(.link){width:100%}h1{font-size:2.8rem}}
+.fire{position:relative;line-height:0;animation:flame 1.6s ease-in-out infinite;transform-origin:bottom}.fire span{position:absolute;left:0;right:0;bottom:15px;text-align:center;line-height:1;font:900 1.15rem Barlow,sans-serif;color:#a80020}
+#lg{position:relative}#lg>button{background:#fff;color:#081333;border-radius:8px;padding:6px 10px}#ops{position:absolute;right:0;top:100%;background:#fff;border-radius:8px;box-shadow:0 8px 20px #0008;z-index:20;min-width:11rem}#ops button{display:block;width:100%;text-align:left;color:#081333;padding:8px 12px}#ops button[aria-current=true]{background:#1d52d6;color:#fff}#lg svg{vertical-align:-2px}
+main>*{animation:in .35s both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(n+4){animation-delay:.15s}
+button:active{transform:scale(.96)}.av i{transition:transform .2s}.mode:hover .av i{transform:translateY(-4px) rotate(8deg)}.shake{animation:shake .45s}#t.hurry{color:#ff8fc7;animation:beat 1s infinite}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes flame{50%{transform:scale(1.07) rotate(-3deg)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@keyframes beat{30%{transform:scale(1.2)}}
+</style></head><body><header><b>RECORDS</b><div class="fire" id="fx"><svg viewBox="0 0 24 30" width="46" height="56" aria-hidden="true"><path d="M13 1c1 6 9 9 9 18a10 10 0 01-20 0c0-5 3-8 5-10 0 3 1 4 2 5 3-3 5-7 4-13z" fill="#ff8fc7"/></svg><span id="st"></span></div><nav><button onclick="home()">Início</button><button onclick="ranking()">Ranking</button><button onclick="stats()">ESTATÍSTICAS</button></nav><div id="lg"></div></header><main id="app"></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Configuração do Firebase
+const FIREBASE_CONFIG={apiKey:"AIzaSyC6OmR1hUemHb9CJFYfzhqXekhnI1hCk-U",authDomain:"records-d25f8.firebaseapp.com",projectId:"records-d25f8",storageBucket:"records-d25f8.firebasestorage.app",messagingSenderId:"602065108909",appId:"1:602065108909:web:3fe4f6b7ec512f7e46ab24"};
+</script>
+<script>
+const U={bb:'https://www.socialcrawl.dev/data/most-viewed-youtube-video',sv:'https://sociavault.com/data/most-subscribed-youtube-channels',bom:'https://www.boxofficemojo.com/chart/top_lifetime_gross?area=XWW',rb:'https://www.redbull.com/ca-en/f1-records',five:'https://www.nba.com/news/the-five-everything-to-know-for-week-20',cr:'https://www.pulse.ng/story/cristiano-ronaldo-retires-world-records-portugal-2026110515205389462'};
+// [área, ícone, pergunta, resposta, unidade, recordista, quando, fonte, link]
+const Q=[
+['E','▶️','Quantas visualizações tem o vídeo mais visto do YouTube?',17.7,'bilhões','Baby Shark Dance (Pinkfong)','vídeo de 2016; número de 26/12/2026','SocialCrawl',U.bb],
+['E','👍','Quantas curtidas tem o vídeo “Baby Shark Dance” no YouTube?',47,'milhões','Pinkfong','número de 26/12/2026','SocialCrawl',U.bb],
+['E','🔔','Quantos inscritos tem o canal com mais inscritos do YouTube?',531,'milhões','MrBeast','número de 20/12/2026','SociaVault',U.sv],
+['E','📺','Quantas visualizações totais tem o canal T-Series no YouTube?',369,'bilhões','T-Series (Índia)','número de 20/12/2026','SociaVault',U.sv],
+['E','🎵','Quantas reproduções tem a música mais ouvida da história do Spotify?',5.74,'bilhões','“Blinding Lights”, The Weeknd','número de 27/12/2026','ChartMasters','https://chartmasters.org/most-streamed-songs-spotify/'],
+['E','🎬','Qual é a bilheteria mundial do filme líder da história?',2925,'milhões de US$','Vingadores: Ultimato','filme de 2019; liderança retomada em 2026','Variety','https://au.variety.com/2026/film/news/avengers-endgame-highest-grossing-movie-ever-avatar-40985/'],
+['E','🌊','Quanto arrecadou “Avatar: O Caminho da Água” no mundo?',2334,'milhões de US$','Avatar: O Caminho da Água','2022','Box Office Mojo',U.bom],
+['E','🚢','Quanto arrecadou “Titanic” no mundo?',2264,'milhões de US$','Titanic','1997, com relançamentos','Box Office Mojo',U.bom],
+['E','⭐','Quanto somam os filmes da atriz protagonista de maior bilheteria?',15.6,'bilhões de US$','Zoe Saldaña','26/01/2026','Guinness','https://www.guinnessworldrecords.com/world-records/509864-highest-grossing-actress-at-the-global-box-office-leading-roles'],
+['S','🎾','Quantos minutos durou a partida de tênis profissional mais longa?',665,'minutos','John Isner x Nicolas Mahut (vitória de Isner)','Wimbledon, 2010','Olympics','https://olympics.com/en/news/longest-tennis-match-history-grand-slam-record'],
+['S','🎯','Qual é o recorde de aces de um jogador em uma só partida?',113,'aces','John Isner','Wimbledon, 2010','i24NEWS','https://www.i24news.tv/en/news/international/artc-the-match-that-lasted-three-days-16-years-since-tennis-greatest-marathon'],
+['S','💨','Qual foi o saque mais rápido da ATP reconhecido como oficial?',253,'km/h','John Isner','Copa Davis, 2016','Wikipédia','https://en.wikipedia.com/wiki/John_Isner'],
+['S','🏎️','Qual foi a maior velocidade oficial de um F1 em um Grande Prêmio?',372.5,'km/h','Valtteri Bottas','GP do México, 2016','Red Bull',U.rb],
+['S','🏁','Qual foi a maior velocidade média de um vencedor em uma corrida de F1?',247.585,'km/h','Michael Schumacher','GP da Itália, 2003','Red Bull',U.rb],
+['S','🏃','Qual é a maior altura do salto em altura masculino, em centímetros?',245,'cm','Javier Sotomayor (Cuba)','1993','La Nación','https://www.lanacion.com.ar/usa/chinese-humanoid-robots-smash-human-records-in-100m-sprint-and-high-jump-at-beijing-robot-games-nid22082026/'],
+['S','🏀','Quantos pontos somaram os dois times no jogo de maior pontuação da NBA?',370,'pontos','Pistons 186 x 184 Nuggets','13/12/1983','NBA',U.five],
+['S','💯','Qual é o recorde de pontos de um jogador em um jogo da NBA?',100,'pontos','Wilt Chamberlain','2/3/1962','NBA','https://www.nba.com/pistons/history/highest-scoring-game-ever'],
+['S','⚽','Quantos gols tem o maior artilheiro de seleções no futebol masculino?',146,'gols','Cristiano Ronaldo','de 2004 a 2026','Guinness','https://www.guinnessworldrecords.es/world-records/81337-most-goals-scored-in-international-football-soccer-matches-by-an-individual-ma'],
+['S','🇵🇹','Quantos jogos por seleção tem o recordista do futebol masculino?',234,'jogos','Cristiano Ronaldo','aposentadoria da seleção em 2026','Pulse, citando o Guinness',U.cr],
+['S','👑','Quantos gols na carreira o Guinness credita ao recordista mundial?',1279,'gols','Pelé','de 1956 a 1977','World Soccer Talk','https://worldsoccertalk.com/news/cristiano-ronaldos-dream-of-1000-goals-sparks-debate-over-peles-guinness-world-records-mark/']
+];
+
+Q.push(...[
+['📏','Qual era a altura, em cm, do homem mais alto da história?',272,'cm','Robert Wadlow (EUA)','medido em 27/6/1940','world-records/tallest-man-ever','Nasceu em 1918 e acredita-se que ainda crescia quando morreu.'],
+['🧍','Quanto mede, em cm, o homem mais alto vivo?',251,'cm','Sultan Kösen (Turquia)','8/2/2011','world-records/94265-tallest-person-living','Ex-agricultor, também tem o recorde de maiores mãos.'],
+['💇‍♀️','Quanto mede, em cm, o maior cabelo de uma mulher viva?',271.5,'cm','Renu Dhariyal (Índia)','recordes de 2026','news/2026/12/best-human-body-records-of-2026-tattoos-teeth-and-embracing-your-true-self','Falta só meio centímetro para a altura de Robert Wadlow.'],
+['🍔','Quantos Big Macs o recordista já comeu na vida?',35000,'Big Macs','Donald Gorske (EUA)','até 15/3/2025','world-records/most-big-macs-consumed','Ele começou em 1972 e guarda registros do que come.'],
+].map(a=>['C',...a.slice(0,6),'Guinness','https://www.guinnessworldrecords.com/'+a[6],a[7]]));
+Q.push(['C','🐍','Qual era o comprimento, em cm, da maior cobra já mantida em cativeiro?',767,'cm','Medusa, uma píton-reticulada','recorde de 2011','IFLScience, citando o Guinness','https://www.iflscience.com/the-longest-snake-in-the-world-can-be-as-long-as-16-corgis-68365','Foram precisas 15 pessoas para medir ou segurar a Medusa.']);
+const FACT={'Wimbledon, 2010':'A partida se estendeu por três dias.','13/12/1983':'O jogo precisou de três prorrogações.','de 2004 a 2026':'Ele também marcou em seis Copas do Mundo diferentes.'};
+[['S',9.58,'segundos','Qual é o recorde mundial dos 100 m rasos masculino?','Usain Bolt','2009'],['S',19.19,'segundos','Qual é o recorde mundial dos 200 m rasos masculino?','Usain Bolt','2009'],['S',23,'ouros','Quantos ouros olímpicos tem o maior campeão dos Jogos?','Michael Phelps','até 2016'],['S',28,'medalhas','Quantas medalhas olímpicas Michael Phelps conquistou?','Michael Phelps','2004 a 2016'],['S',18,'medalhas','Quantas medalhas olímpicas a ginasta Larisa Latynina ganhou?','Larisa Latynina','1956 a 1964'],['S',3,'Copas','Quantas Copas o jogador recordista de títulos venceu?','Pelé','1958, 1962 e 1970'],['S',13,'gols','Qual é o recorde de gols em uma só Copa masculina?','Just Fontaine','1958'],['S',5,'gols','Qual é o recorde de gols de um jogador em um jogo de Copa masculina?','Oleg Salenko','1994'],['S',11,'segundos','Em quantos segundos saiu o gol mais rápido das Copas masculinas?','Hakan Şükür','2002'],['S',5,'títulos','Quantas Copas masculinas tem a seleção recordista até 2022?','Brasil','até 2022'],['S',7,'títulos','Quantos títulos de F1 tem Lewis Hamilton?','Lewis Hamilton','até 2020'],['S',14,'títulos','Quantas vezes Rafael Nadal venceu Roland Garros?','Rafael Nadal','2005 a 2022'],['S',81,'pontos','Quantos pontos Kobe Bryant fez no seu recorde em um jogo?','Kobe Bryant','2006'],['S',55,'rebotes','Qual é o recorde de rebotes em um jogo da NBA?','Wilt Chamberlain','1960'],['S',15806,'assistências','Qual é o recorde de assistências na carreira na NBA?','John Stockton','até 2003'],['S',2857,'pontos','Quantos pontos fez o maior pontuador da história da NHL?','Wayne Gretzky','até 1999'],['S',99.94,'de média','Qual é a lendária média de rebatidas de Don Bradman no críquete?','Don Bradman','1928 a 1948'],
+['E',22,'Oscars','Quantos Oscars competitivos ganhou o maior vencedor?','Walt Disney','até 1969'],['E',11,'Oscars','Qual é o recorde de Oscars para um único filme?','Ben-Hur, Titanic e O Retorno do Rei','1960, 1998 e 2004'],['E',4,'Oscars','Quantos Oscars de atuação tem a recordista?','Katharine Hepburn','até 1982'],['E',35,'Grammys','Quantos Grammys tem a pessoa mais premiada?','Beyoncé','até 2025'],['E',8,'Grammys','Quantos Grammys Michael Jackson ganhou em uma só noite?','Michael Jackson','1984'],['E',236,'episódios','Quantos episódios tem a série Friends?','Elenco de Friends','1994 a 2004'],['E',21,'indicações','Quantas indicações ao Oscar Meryl Streep soma?','Meryl Streep','até 2018'],
+['C',8849,'metros','Qual é a altura da montanha mais alta acima do mar?','Monte Everest','medição de 2020'],['C',979,'metros','Qual é a altura da maior queda d’água ininterrupta do mundo (Salto Ángel)?','Salto Ángel, Venezuela','medição consagrada'],['C',828,'metros','Qual é a altura do prédio mais alto do mundo?','Burj Khalifa','2010'],['C',122,'anos','Quantos anos viveu a pessoa mais velha já comprovada?','Jeanne Calment','1997'],['C',437,'dias','Qual é o recorde de dias em um único voo espacial?','Valeri Polyakov','1994 a 1995'],['C',108,'minutos','Quanto durou o primeiro voo humano ao espaço?','Yuri Gagarin','1961'],['C',2,'prêmios','Quantos Nobel ganhou Marie Curie?','Marie Curie','1903 e 1911'],['C',299792,'km/s','Qual é a velocidade da luz, o limite de velocidade do universo?','Constante física','definida em 1983'],['C',139820,'km','Qual é o diâmetro do maior planeta do Sistema Solar?','Júpiter','valor médio'],['C',56.7,'°C','Qual é a maior temperatura do ar reconhecida na Terra?','Vale da Morte, EUA','1913'],['C',118,'elementos','Quantos elementos tem a tabela periódica atual?','Cientistas de vários países','completa em 2016'],['C',6650,'km','Qual é o comprimento do rio Nilo?','Rio Nilo','valor tradicional']].forEach(([c,r,u,q,who,when])=>Q.push([c,c=='S'?'🏅':c=='E'?'🎭':'🌍',q,r,u,who,when,'',''  ]));
+`S|131|gols|Quantos gols fez o goleiro maior artilheiro da história?|Rogério Ceni|até 2015
+S|91|gols|Qual é o recorde de gols de um jogador em um ano?|Lionel Messi|2012
+S|8|Bolas de Ouro|Quantas Bolas de Ouro tem o maior vencedor?|Lionel Messi|até 2023
+S|17|gols|Quantos gols Marta marcou em Copas do Mundo?|Marta|2003 a 2019
+S|3|finais|Quantas finais de Copa seguidas Cafu disputou?|Cafu|1994 a 2002
+S|15|títulos|Quantas Champions League tem o clube recordista?|Real Madrid|até 2026
+S|6|vitórias|Quantas vezes Ayrton Senna venceu o GP de Mônaco?|Ayrton Senna|até 1993
+S|19|vitórias|Qual é o recorde de vitórias em uma temporada de F1?|Max Verstappen|2023
+S|8|ouros|Quantos ouros olímpicos Usain Bolt conquistou?|Usain Bolt|2008 a 2016
+S|1093|pontos|Quantos pontos Oscar Schmidt fez em Olimpíadas?|Oscar Schmidt|1980 a 1996
+S|23|títulos|Quantos Grand Slams de simples Serena Williams venceu?|Serena Williams|até 2017
+S|6|medalhas|Quantas medalhas olímpicas Rebeca Andrade tem?|Rebeca Andrade|2021 e 2024
+E|16|indicações|Qual é o recorde de indicações ao Oscar de um filme?|Pecadores|2026
+E|12|indicações|Quantas indicações ao Oscar de atuação Jack Nicholson soma?|Jack Nicholson|até 2003
+E|149|shows|Quantos shows teve a The Eras Tour?|Taylor Swift|2023 e 2024
+E|4|prêmios|Quantos Grammys de Álbum do Ano Taylor Swift ganhou?|Taylor Swift|até 2024
+E|59|Emmys|Quantos Emmys a série Game of Thrones ganhou?|Game of Thrones|até 2019
+E|20|músicas|Quantas músicas os Beatles levaram ao topo da Billboard Hot 100?|The Beatles|1964 a 1970
+E|4|Oscars|Quantos Oscars de direção tem o recordista?|John Ford|até 1953
+C|21196|km|Qual é o comprimento total medido da Muralha da China?|Muralha da China|levantamento de 2012
+C|1642|metros|Qual é a profundidade do lago mais fundo do mundo?|Lago Baikal|medição consagrada
+C|57|km|Qual é o comprimento do maior túnel ferroviário do mundo?|Túnel de Base de São Gotardo|2016
+C|343|metros|Qual é a altura total do Viaduto de Millau?|Viaduto de Millau, França|2004
+C|182|metros|Qual é a altura da estátua mais alta do mundo?|Estátua da Unidade, Índia|2018
+C|2023|metros|Qual é o maior vão central de uma ponte pênsil?|Ponte Çanakkale 1915, Turquia|2022
+C|115.9|metros|Qual é a altura da árvore viva mais alta já medida?|Sequoia Hyperion|medição de 2019
+C|0.44|km²|Qual é a área do menor país do mundo?|Vaticano|valor oficial
+C|17.1|milhões de km²|Qual é a área do maior país do mundo?|Rússia|valor oficial
+C|3.63|metros|Qual é a maior envergadura de asas medida em uma ave viva?|Albatroz-errante|1965`.split('\n').forEach(l=>{const[c,r,u,q,who,when]=l.split('|');Q.push([c,'',q,+r,u,who,when,'',''])});
+const TM={'':'Tudo',S:'Esportes',E:'Cinema, música e internet',C:'Mundo e curiosidades'};let theme='',ranked=false;
+const LINK=location.origin+location.pathname;
+const app=document.getElementById('app'),$=id=>document.getElementById(id),fmt=n=>n.toLocaleString({pt:'pt-BR',en:'en-US',es:'es-ES'}[lang],{maximumFractionDigits:3});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const rid=()=>Math.random().toString(36).slice(2,10);
+let pid=load('pid')||rid();store('pid',pid);
+let fbErr='',db=null,g,i,total,hits,room=null,timer,subs=[],queue=Promise.resolve();
+const dbReady=(async()=>{try{firebase.initializeApp(FIREBASE_CONFIG);uid=(await firebase.auth().signInAnonymously()).user.uid;db=firebase.firestore()}catch(e){console.error(e);db=null;fbErr=e.code||e.message}})();
+function clean(){clearInterval(timer);subs.forEach(u=>u());subs=[]}
+const json=(k,d)=>{try{return JSON.parse(load(k))||d}catch(e){return d}};
+function pick(t){const s=json('seen',[]),pool=Q.map((q,n)=>n).filter(n=>!t||Q[n][0]==t);const k=n=>[...today()+pid+n].reduce((x,c)=>Math.imul(x^c.charCodeAt(0),16777619)>>>0,2166136261);return mix(pool.sort((a,b)=>s.indexOf(a)-s.indexOf(b)||k(a)-k(b)).slice(0,N))}
+let ac,uid,bot=false;
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();[660,880,1320].forEach((f,k)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+k*.11;o.frequency.value=f;v.gain.setValueAtTime(.2,t);v.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+const day=d=>new Date(Date.now()-d*864e5).toLocaleDateString('sv');
+let synced=false;
+let N=10,SEC=20,duo=false;
+const nome=()=>{if($('nm'))store('nome',$('nm').value.trim().slice(0,20));if($('hd'))store('handle',$('hd').value.toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,15));return load('nome')||'Jogador'};
+const full=()=>load('nome')||'Jogador';
+const today=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'});
+function profile(){return`<div class="card"><input id="nm" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" value="${esc(load('nome'))}" oninput="nome()"></div>`}
+const msg=t=>{if($('m'))$('m').textContent=t};
+function S(){let s=json('st2',null);if(!s){const o=json('stats',{m:0,t:0}),k=json('streak',{});s={m:+o.m||0,t:+o.t||0,w:0,max:+load('rec5')||0,games:[],day:k.d||'',n:+k.n||0}}return s}
+function put(s){store('st2',JSON.stringify(s));if(synced)queue=queue.then(()=>db.doc('data/users/'+uid+'/stats').set(s)).catch(()=>{})}
+function visit(){const s=S();if(s.day!=day(0)){s.n=s.day==day(1)?s.n+1:1;s.day=day(0)}put(s);streak()}
+function streak(){const s=S(),n=s.day==day(0)||s.day==day(1)?s.n:0;$('st').textContent=n;$('fx').title=n+(n==1?' dia seguido':' dias seguidos');return n}
+async function sync(){await dbReady;if(!db)return;try{const d=await db.doc('data/users/'+uid+'/stats').get();if(d.exists){const c=JSON.parse(JSON.stringify(d.data())),l=S(),s=c.m>=l.m?c:l,[x,y]=c.day>l.day?[c,l]:[l,c],prev=new Date(x.day+'T12:00');prev.setDate(prev.getDate()-1);s.n=x.day==y.day?Math.max(x.n,y.n):y.day==prev.toLocaleDateString('sv')?Math.max(x.n,y.n+1):x.n;s.day=x.day;store('st2',JSON.stringify(s))}synced=true;visit()}catch(e){}}
+function record(id){const s=S();if(s.games.some(x=>x.id==id))return;s.m++;s.t+=total;s.max=Math.max(s.max,total);s.games=[...s.games,{id,s:total}].slice(-30);put(s)}
+function stats(){clean();room=null;wide(false);const s=S(),g=s.games.slice(-20),pts=g.map((x,k)=>[g.length>1?10+k*300/(g.length-1):160,130-x.s/10000*120]);
+app.innerHTML=`<h2>Suas estatísticas</h2><div class="grid">${[['🏆','Partidas vencidas',s.w],['🔥','Sequência de dias',streak()],['📊','Média de pontuação',s.m?Math.round(s.t/s.m):0],['🎮','Total de partidas',s.m],['🥇','Maior pontuação',s.max],['🏅','Taxa de vitórias',(s.m?Math.round(s.w*100/s.m):0)+'%']].map(x=>`<div>${x[0]}<b>${x[2]}</b>${x[1]}</div>`).join('')}</div><div class="card"><b>Evolução da pontuação</b>${g.length?`<svg viewBox="0 0 320 140" width="100%" role="img" aria-label="Pontos das últimas partidas"><path d="M10 10H310M10 70H310M10 130H310" stroke="#ffffff33"/><polyline fill="none" stroke="#f2c14e" stroke-width="3" points="${pts.join(' ')}"/>${pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"><title>${+g[k].s} pontos</title></circle>`).join('')}</svg><small>Últimas ${g.length} partidas, escala de 0 a 10.000.</small>`:'<p>Jogue uma partida para começar o gráfico.</p>'}</div><small>Vitórias contam nas partidas com amigos.</small><button onclick="home()">Voltar aos modos</button>`}
+const wide=w=>app.classList.toggle('wide',w);
+function sel(el){document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('sel',m==el))}
+const chips=()=>`<div class="chips" role="group" aria-label="Tema">${Object.entries(TM).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==theme}" onclick="setTheme('${k}')">${v}</button>`).join('')}</div>`;
+function setTheme(t){theme=t;document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t))}
+function home(){clean();room=null;streak();if(location.hash.startsWith('#sala-'))return friends();wide(true);
+app.innerHTML=`<h1>Você tem noção de recordes?</h1>${profile()}<div class="modes">
+<section class="mode" onclick="sel(this)"><h2>Jogar sozinho</h2><p>Teste seu conhecimento em 10 perguntas, com 20 segundos cada.</p>${av(['⚽','🎬','🐍','🏎️','🎵'],Q.length+' perguntas')}<button onclick="choose('solo')">Jogar agora</button><button class="link" onclick="choose('bots')">Treinar contra bots</button></section>
+<section class="mode dark" onclick="sel(this)"><h2>Jogar com amigos</h2><p>Crie uma sala privada ou entre com o código que recebeu.</p>${av(['🤝','🏆','🥇','🎉'],'Mesmas 10 perguntas')}<button onclick="choose('sala')">Criar sala</button><button class="alt" onclick="friends()">Entrar com código</button></section>
+<section class="mode" onclick="sel(this)"><h2>Partida ranqueada</h2><p>A única que conta para o ranking, com todos os temas misturados.</p>${av(['👑','🏅','⭐'],'Até 10.000 pontos')}<button onclick="rank()">Jogar valendo</button><button class="alt" onclick="ranking()">Ver ranking</button></section>
+<section class="mode dark" onclick="sel(this)"><h2>Dupla na mesma tela</h2><p>Co-op: vocês dois chutam e o melhor palpite pontua para o time.</p>${av(['🧑','🤝','👩'],'2 pessoas, 1 aparelho')}<button onclick="choose('dupla')">Jogar em dupla</button></section>
+<section class="mode gold" onclick="sel(this)"><h2>Estatísticas</h2><p>Vitórias, sequência de dias, média de pontos e sua evolução.</p>${av(['📊','🔥','🏅'],S().m+' partidas jogadas')}<button onclick="stats()">Ver meu desempenho</button></section></div><p id="m" role="alert"></p>
+<div class="card"><h2>Como jogar</h2>Digite um número em até 20 segundos. Cada pergunta vale até 1.000 pontos: quanto mais perto e mais rápido, maior a nota. A partir de 200% de diferença, vale zero.</div><small>Jogo não oficial, sem vínculo com o Guinness World Records.</small>`;streak()}
+const av=(a,t)=>`<div class="av">${a.map(e=>`<i>${e}</i>`).join('')}<span>${t}</span></div>`;
+const opts=(a,v,s)=>a.map(x=>`<option value="${x}" ${x==v?'selected':''}>${x} ${s}</option>`).join('');
+function choose(mode){nome();wide(false);app.innerHTML=`<h2>Qual tema você quer jogar?</h2>${mode=='sala'?`<div class="card">Quantidade de perguntas<select id="qn">${opts([5,10,15,20],10,'perguntas')}</select>Tempo por pergunta<select id="sg">${opts([10,20,30,45],20,'segundos')}</select></div>`:''}${Object.entries(TM).map(([k,v])=>`<button onclick="go('${mode}','${k}')">${v}</button>`).join('')}<p id="m" role="alert"></p><button class="alt" onclick="home()">Voltar</button>`}
+function go(mode,t){theme=t;N=10;SEC=20;if(mode=='sala'){N=+$('qn').value||10;SEC=+$('sg').value||20;duo=false;return create()}solo(mode=='bots');duo=mode=='dupla';if(duo)ask()}
+function friends(){clean();room=null;wide(false);const inv=location.hash.startsWith('#sala-')?location.hash.slice(6).toUpperCase():'';
+app.innerHTML=`<h2>Jogar com amigos</h2><input id="nm" maxlength="20" placeholder="Seu nome" aria-label="Seu nome" value="${esc(load('nome'))}"><button onclick="choose('sala')">Criar sala</button><div class="card"><input id="cd" maxlength="8" placeholder="Código da sala" aria-label="Código da sala" value="${esc(inv)}"><button class="alt" onclick="join()">Entrar na sala</button></div><p id="m" role="alert"></p><button class="alt" onclick="leave()">Voltar aos modos</button>`}
+function leave(){history.replaceState(null,'',location.pathname+location.search);home()}
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function solo(b){nome();clean();wide(false);room=null;ranked=false;bot=!!b;begin(pick(theme))}
+async function rank(){nome();N=10;SEC=20;duo=false;clean();wide(false);room=null;bot=false;ranked=true;begin(pick(''))}
+const offline='O modo online não está disponível aqui. Tente abrir o link do jogo novamente.';
+async function create(){nome();msg('Criando sala…');ranked=false;await dbReady;if(!db)return msg(offline);bot=false;
+const code=Array.from({length:8},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join('');
+try{await db.doc('rec_rooms/'+uid).set({h:await sha(code),ids:pick(theme),sec:SEC,status:'lobby',start:0});await enter(code,uid)}catch(e){msg('Sem permissão para criar a sala. Peça ao dono do jogo para liberar sua participação.')}}
+async function join(){nome();duo=false;ranked=false;const code=$('cd').value.trim().toUpperCase();if(!/^[A-Z]{8}$/.test(code))return msg('O código tem 8 letras.');msg('Procurando…');await dbReady;if(!db)return msg(offline);
+bot=false;try{const s=await db.collection('rec_rooms').where('h','==',await sha(code)).limit(1).get(),d=s.docs[0];if(!d)return msg('Sala não encontrada.');if(d.data().status!='lobby')return msg('Essa partida já começou.');await enter(code,d.id)}catch(e){msg('Não foi possível entrar. Confira se o dono liberou sua participação.')}}
+const me=(extra)=>{const d={room:room.h,k:room.k,name:full(),score:total||0,n:i||0,done:false,...extra},ref=db.doc('rec_players/'+uid);queue=queue.then(()=>ref.set(d)).catch(()=>msg('Falha ao enviar sua pontuação.'));return queue};
+async function enter(code,host){clean();room={code,host,players:[],started:false,h:await sha(code),k:await sha(code+uid)};total=0;i=0;wide(false);await me();
+app.innerHTML=`<h2>Sua sala privada</h2><div class="board">Código da sala<div class="code">${code}</div><button onclick="copy(true)">Copiar código</button></div><div class="card">Convide pelo link:<small>${LINK}#sala-${code.toLowerCase()}</small></div><button class="alt" onclick="copy()">Copiar link de convite</button><div class="card" id="pl"></div><div id="go"></div><p id="m" role="alert"></p><button class="alt" onclick="leave()">Sair</button>`;
+subs.push(db.collection('rec_players').where('room','==',room.h).onSnapshot(async s=>{const r=room,all=await Promise.all(s.docs.map(async d=>({id:d.id,...d.data(),valid:d.data().k==await sha(code+d.id)})));if(r!==room||!r)return;room.players=all.filter(p=>p.valid);if($('pl'))$('pl').innerHTML=room.players.map(p=>`<div class="row"><span class="nm">${esc(p.name)}</span><span>na sala</span></div>`).join('');if($('rk'))board()}));
+subs.push(db.doc('rec_rooms/'+host).onSnapshot(s=>{if(!s.exists)return;const d=s.data();if(d.h!=room.h||!Array.isArray(d.ids)||![5,10,15,20].includes(d.ids.length)||![10,20,30,45].includes(d.sec)||!d.ids.every(n=>Number.isInteger(n)&&Q[n]))return;room.start=+d.start;SEC=d.sec;room.n=d.ids.length;if(d.status=='play'&&!room.started){room.started=true;begin([...d.ids])}else if($('go'))$('go').innerHTML=`<p>${d.ids.length} perguntas, ${d.sec} segundos cada.</p>`+(host==uid?'<button onclick="startRoom()">Começar para todos</button>':'<p>Aguardando quem criou a sala começar.</p>')}))}
+function copy(only){const t=only?room.code:`Jogue comigo no RECORDS: ${LINK}#sala-${room.code.toLowerCase()} (código ${room.code})`;try{navigator.clipboard.writeText(t).then(()=>msg('Convite copiado.'),()=>msg(t))}catch(e){msg(t)}}
+async function startRoom(){try{await db.doc('rec_rooms/'+uid).update({status:'play',start:Date.now()})}catch(e){msg('Não foi possível começar.')}}
+function begin(ids){g=ids.map(n=>Q[n]);N=g.length;store('seen',JSON.stringify([...json('seen',[]).filter(n=>!ids.includes(n)),...ids]));i=total=hits=0;ask()}
+const head=()=>`<div class="row"><span>Pergunta ${i+1} de ${N} · ${TM[g[i][0]]}</span><b>${total} pontos</b></div><h2>${g[i][1]||{S:'🏅',E:'🎭',C:'🌍'}[g[i][0]]} ${g[i][2]}</h2>`;
+function ask(){wide(false);const end=Date.now()+SEC*1000,campo=(id,t)=>`<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="${t}" placeholder="${t}">`;
+app.innerHTML=head()+`<div class="board"><div class="n" id="t" role="timer">${SEC}</div><div class="bar"><i id="b"></i></div>Responda em ${g[i][4]}</div>${duo?`<div class="duo">${campo('v','Jogador 1')}${campo('v2','Jogador 2')}</div>`:campo('v','Seu palpite')}<button onclick="answer()">Confirmar</button><p id="m" role="alert"></p>`;
+ask.end=end;$('v').focus();clearInterval(timer);timer=setInterval(()=>{const l=Math.max(0,end-Date.now());$('t').textContent=Math.ceil(l/1000);$('t').classList.toggle('hurry',l<5000);$('b').style.width=l/(SEC*10)+'%';if(!l)answer(true)},100);scrollTo(0,0)}
+function read(id){let t=$(id).value.trim();if(lang=='en')t=t.replace(/,(?=\d{3}\b)/g,'');else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'');const n=Number(t.replace(',','.'));return t!==''&&isFinite(n)?n:null}
+function answer(timeout){const left=Math.max(0,ask.end-Date.now()),q=g[i],[,,,r,u,who,when,src,url]=q,ns=(duo?['v','v2']:['v']).map(read);
+if(ns.includes(null)&&!timeout&&left)return msg(duo?'Os dois precisam digitar um número.':'Digite só o número.');clearInterval(timer);
+const res=ns.map(n=>{const d=n>0?Math.abs(n-r)/r:2;return{n,d:n==null?null:Math.abs(n-r)/r,p:left>0&&n!=null?Math.round(1000*Math.max(0,1-d/2)**3*(.5+.5*left/(SEC*1000))):0}}),best=res.reduce((a,b)=>b.p>a.p?b:a),p=best.p,ok=p>0&&best.d<=.1;total+=p;if(ok)hits++;
+const fact=q[9]||FACT[when],link=(h,t)=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+app.innerHTML=head()+`<div class="board"><small>${ok?'Mandou bem':p?'Quase lá':'Bora na próxima'}, <span class="nm">${esc(full())}</span>!</small>${!left?'Tempo esgotado':ok?'Na mosca':p?'Pontos pela proximidade':'Longe demais'}: +${p}<div class="n">${fmt(r)}</div>${u}</div><div class="card"><b>🏆 ${who}</b><small>Quando: ${when}</small>${fact?`<small>Curiosidade: ${fact}</small>`:''}${res.map((x,k)=>`<small>${duo?'Jogador '+(k+1):'Seu palpite'}: ${x.n==null?'nenhum':fmt(x.n)+', diferença de '+Math.round(x.d*100)+'%'}</small>`).join('')}<small>${url?'Fonte: '+link(url,src)+', consultada em 28/12/2026':'Fonte ainda não conferida. '+link('https://pt.wikipedia.org/w/index.php?search='+encodeURIComponent(who),'Pesquisar na Wikipédia')}</small></div><button onclick="next()">${i<N-1?'Próxima pergunta':'Ver resultado'}</button><p id="m"></p>`;
+if(ok){party(25);beep()}else if(!p){app.classList.remove('shake');void app.offsetWidth;app.classList.add('shake')}if(room){const k=i+1;me({n:k,done:k==N})}}
+function party(n){for(let k=0;k<n;k++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${k%2?'#f2c14e':'#fff'};animation-delay:${Math.random()/2}s`;document.body.append(e);setTimeout(()=>e.remove(),3000)}}
+function next(){if(++i<N)return ask();const rec=!duo&&N==10&&total>(+load('rec5')||0);if(rec){store('rec5',total);party(90)}
+if(!duo){const t=total;total=Math.round(t*10/N);record(room?room.h+room.start:rid()+Date.now());total=t}
+app.innerHTML=`<h2>${rec?'Você bateu seu recorde!':'Fim de partida'}</h2><div class="board"><div class="n">${total}</div>de ${fmt(N*1000)} pontos, ${hits} de ${N} na mosca</div><div id="rk" class="card"></div><p id="m" role="alert"></p><button onclick="home()">Voltar ao início</button><button class="alt" onclick="ranking()">Ver ranking geral</button>`;
+if(ranked){msg('Salvando no ranking…');save()}if(room){board();timer=setInterval(board,5000)}else if(bot){const bots=['Bot Ana','Bot Léo','Bot Bia'].map(name=>({name,score:Array(N).fill().reduce(t=>t+(Math.random()<.5?400+Math.random()*500|0:0),0)}));$('rk').innerHTML='<b>Você contra os bots</b>'+list([{name:full(),score:total},...bots].sort((a,b)=>b.score-a.score))}else $('rk').hidden=true}
+async function save(){const s={score:total,at:Date.now()},name=full(),day=today();await dbReady;if(!db)return msg('Pontuação salva só neste aparelho.');try{const ref=db.doc('rec_ranked/'+uid),o=await ref.get(),v=o.exists?o.data():{},top=[...(Array.isArray(v.top)?v.top:[]),s].sort((a,b)=>b.score-a.score).slice(0,5);await ref.set({name,score:top[0].score,at:top[0].at,top,day,ds:Math.max(total,v.day==day?+v.ds||0:0)});msg('Entrou no ranking de hoje.')}catch(e){msg('Sua pontuação não entrou no ranking. Erro: '+(e.code||e.message))}}
+function list(a){return a.map(p=>{const pos=1+a.filter(o=>o.score>p.score).length;return`<div class="row ${pos==1?'first':''}"><span class="nm">${pos}º ${esc(p.name)}${p.tag?' ('+esc(p.tag)+')':''}</span><span>${+p.score||0}</span></div>`}).join('')}
+function board(){if(!$('rk'))return;const a=[...room.players].sort((x,y)=>y.score-x.score);const final=a.every(p=>p.done)||Date.now()-room.start>N*(SEC+40)*1000;const w=a.filter(p=>p.score==a[0]?.score).map(p=>p.name);
+if(final&&!room.won&&a.length>1&&i==N){room.won=true;const s=S(),x=s.games.find(x=>x.id==room.h+room.start);if(x&&!x.w&&total>0&&total>=a[0].score){x.w=1;s.w++;put(s)}}
+$('rk').innerHTML=`<b>${final?(w.length>1?'Empate em 1º: ':'Vencedor: ')+esc(w.join(', ')):'Placar parcial, aguardando os outros'}</b>`+list(a.map(p=>({...p,tag:p.done?'':(+p.n||0)+'/'+N})))}
+const NOMES=['Faísca','Zeca77','LuaNova','Pipoca','Trovão','Mika','Biel10','Aurora','Tatu','Cometa'];
+function completar(real,d){const h=t=>[...t].reduce((x,c)=>Math.imul(x^c.charCodeAt(0),16777619)>>>0,2166136261);
+return[...real,...NOMES.filter(n=>!real.some(r=>r.name===n)).slice(0,Math.max(0,10-real.length)).map(name=>({name,score:2500+h(d+name)%5500}))]}
+async function ranking(){clean();room=null;wide(false);app.innerHTML='<h2>Ranking de hoje</h2><div id="lead" class="board">Carregando…</div><div id="all"></div><button onclick="home()">Voltar ao início</button>';await Promise.race([dbReady,new Promise(r=>setTimeout(r,3000))]);if(!$('lead'))return;
+const show=a=>{if(!$('lead'))return;const d=today(),real=a.filter(x=>x.day==d&&x.ds>=0&&x.ds<=10000).map(x=>({name:x.name,score:+x.ds}));
+const full10=completar(real,d);
+const lead=[...full10].sort((x,y)=>y.score-x.score)[0];$('lead').innerHTML=lead?`👑 Líder de hoje<div class="n">${esc(lead.name)}</div>${lead.score} pontos`:'Ninguém jogou hoje. O primeiro lugar pode ser seu.';
+const all=a.filter(x=>x.score>=0&&x.score<=10000).sort((x,y)=>y.score-x.score).slice(0,10);
+$('all').innerHTML='<div class="card"><b>Hoje</b>'+list(full10.sort((x,y)=>y.score-x.score).slice(0,10))+'<small>Zera todo dia à meia-noite (horário de Brasília).</small></div>'+(all.length?'<div class="card"><b>Recordes de todos os tempos</b>'+list(all)+'</div>':'')};
+show([]);if(!db)return;subs.push(db.collection('rec_ranked').limit(500).onSnapshot(s=>show(s.docs.map(x=>x.data())),e=>{show([]);$('all')&&$('all').insertAdjacentHTML('beforeend','<small>Banco: '+e.code+'</small>')}))}
+document.addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}},{once:true});
+const TQ=`Views of YouTube's most watched video?|¿Vistas del video más visto de YouTube?
+Likes on “Baby Shark Dance” on YouTube?|¿Me gusta de “Baby Shark Dance” en YouTube?
+Subscribers of the top YouTube channel?|¿Suscriptores del canal líder de YouTube?
+Total views of the T-Series channel?|¿Vistas totales del canal T-Series?
+Streams of Spotify's most played song ever?|¿Reproducciones de la canción más escuchada de Spotify?
+Worldwide gross of the all-time top film?|¿Recaudación de la película líder de la historia?
+Worldwide gross of “Avatar: The Way of Water”?|¿Recaudación de “Avatar: El sentido del agua”?
+Worldwide gross of “Titanic”?|¿Recaudación mundial de “Titanic”?
+Combined gross of the top leading actress's films?|¿Cuánto suman las películas de la actriz más taquillera?
+Minutes of the longest pro tennis match?|¿Minutos del partido de tenis más largo?
+Most aces by a player in one match?|¿Récord de aces de un jugador en un partido?
+Fastest official ATP serve?|¿Saque oficial más rápido de la ATP?
+Top official speed of an F1 car in a Grand Prix?|¿Velocidad máxima oficial de un F1 en un Gran Premio?
+Highest average speed by an F1 race winner?|¿Mayor velocidad media de un ganador en F1?
+Men's high jump record, in cm?|¿Récord masculino de salto de altura, en cm?
+Combined points in the highest-scoring NBA game?|¿Puntos totales del partido con más anotación de la NBA?
+Most points by a player in an NBA game?|¿Récord de puntos de un jugador en un partido NBA?
+Goals by the top men's international scorer?|¿Goles del máximo goleador de selecciones?
+Caps of the men's football record holder?|¿Partidos con su selección del récord masculino?
+Career goals Guinness credits to the record holder?|¿Goles que Guinness atribuye al récord mundial?
+Height in cm of the tallest man ever?|¿Altura en cm del hombre más alto de la historia?
+Height in cm of the tallest living man?|¿Altura en cm del hombre vivo más alto?
+Length in cm of the longest hair on a living woman?|¿Largo en cm del cabello femenino más largo?
+Big Macs eaten by the record holder?|¿Big Macs que ha comido el plusmarquista?
+Length in cm of the longest snake kept in captivity?|¿Largo en cm de la serpiente más larga en cautiverio?
+Men's 100 m world record?|¿Récord mundial masculino de 100 m?
+Men's 200 m world record?|¿Récord mundial masculino de 200 m?
+Olympic golds of the greatest champion?|¿Oros olímpicos del mayor campeón?
+Olympic medals won by Michael Phelps?|¿Medallas olímpicas de Michael Phelps?
+Olympic medals won by gymnast Larisa Latynina?|¿Medallas olímpicas de la gimnasta Latynina?
+World Cups won by the record player?|¿Mundiales ganados por el jugador récord?
+Most goals in a single men's World Cup?|¿Récord de goles en un Mundial masculino?
+Most goals by a player in one men's World Cup match?|¿Récord de goles en un partido de Mundial?
+Seconds to the fastest men's World Cup goal?|¿Segundos del gol más rápido de los Mundiales?
+Men's World Cups of the record team up to 2022?|¿Mundiales de la selección récord hasta 2022?
+Lewis Hamilton's F1 titles?|¿Títulos de F1 de Lewis Hamilton?
+Times Rafael Nadal won Roland Garros?|¿Veces que Nadal ganó Roland Garros?
+Kobe Bryant's career-high points in a game?|¿Récord de puntos de Kobe Bryant en un partido?
+Most rebounds in an NBA game?|¿Récord de rebotes en un partido NBA?
+NBA career assists record?|¿Récord de asistencias en la carrera NBA?
+Points by the NHL's all-time top scorer?|¿Puntos del máximo anotador de la NHL?
+Don Bradman's legendary batting average?|¿Promedio de bateo de Don Bradman en críquet?
+Competitive Oscars of the top winner?|¿Óscar competitivos del mayor ganador?
+Most Oscars for a single film?|¿Récord de Óscar para una película?
+Acting Oscars of the record holder?|¿Óscar de actuación de la plusmarquista?
+Grammys of the most awarded person?|¿Grammys de la persona más premiada?
+Grammys Michael Jackson won in one night?|¿Grammys de Michael Jackson en una noche?
+How many episodes does Friends have?|¿Cuántos episodios tiene Friends?
+Meryl Streep's Oscar nominations?|¿Nominaciones al Óscar de Meryl Streep?
+Height of the highest mountain above sea level?|¿Altura de la montaña más alta sobre el mar?
+Height of the tallest waterfall (Angel Falls)?|¿Altura de la mayor cascada (Salto Ángel)?
+Height of the world's tallest building?|¿Altura del edificio más alto del mundo?
+Age of the oldest verified person?|¿Años de la persona más longeva verificada?
+Record days on a single spaceflight?|¿Récord de días en un solo vuelo espacial?
+How long was the first human spaceflight?|¿Cuánto duró el primer vuelo humano al espacio?
+Nobel Prizes won by Marie Curie?|¿Premios Nobel de Marie Curie?
+Speed of light, the universe's speed limit?|¿Velocidad de la luz?
+Diameter of the largest planet in the Solar System?|¿Diámetro del mayor planeta del Sistema Solar?
+Highest recognized air temperature on Earth?|¿Temperatura del aire más alta reconocida?
+Elements in today's periodic table?|¿Elementos de la tabla periódica actual?
+Length of the river Nile?|¿Longitud del río Nilo?
+Goals by the all-time top-scoring goalkeeper?|¿Goles del portero más goleador?
+Most goals by a player in one year?|¿Récord de goles en un año?
+Ballon d'Or awards of the top winner?|¿Balones de Oro del máximo ganador?
+Marta's World Cup goals?|¿Goles de Marta en Mundiales?
+Consecutive World Cup finals Cafu played?|¿Finales de Mundial seguidas de Cafu?
+Champions League titles of the record club?|¿Champions del club récord?
+Senna's Monaco GP wins?|¿Victorias de Senna en Mónaco?
+Most wins in one F1 season?|¿Récord de victorias en una temporada de F1?
+Usain Bolt's Olympic golds?|¿Oros olímpicos de Usain Bolt?
+Oscar Schmidt's Olympic points?|¿Puntos olímpicos de Oscar Schmidt?
+Serena Williams's singles Grand Slams?|¿Grand Slams individuales de Serena Williams?
+Rebeca Andrade's Olympic medals?|¿Medallas olímpicas de Rebeca Andrade?
+Most Oscar nominations for a film?|¿Récord de nominaciones al Óscar de una película?
+Jack Nicholson's acting Oscar nominations?|¿Nominaciones de actuación de Jack Nicholson?
+Shows in The Eras Tour?|¿Conciertos de The Eras Tour?
+Taylor Swift's Album of the Year Grammys?|¿Grammys a Álbum del Año de Taylor Swift?
+Emmys won by Game of Thrones?|¿Emmys ganados por Juego de Tronos?
+Beatles No. 1 songs on the Billboard Hot 100?|¿Números 1 de los Beatles en el Billboard Hot 100?
+Directing Oscars of the record holder?|¿Óscar de dirección del récord?
+Measured length of the Great Wall of China?|¿Longitud medida de la Muralla China?
+Depth of the world's deepest lake?|¿Profundidad del lago más profundo?
+Length of the longest railway tunnel?|¿Longitud del túnel ferroviario más largo?
+Total height of the Millau Viaduct?|¿Altura total del viaducto de Millau?
+Height of the world's tallest statue?|¿Altura de la estatua más alta del mundo?
+Longest suspension bridge main span?|¿Mayor vano central de un puente colgante?
+Height of the tallest living tree ever measured?|¿Altura del árbol vivo más alto medido?
+Area of the smallest country?|¿Superficie del país más pequeño?
+Area of the largest country?|¿Superficie del país más grande?
+Largest wingspan measured in a living bird?|¿Mayor envergadura medida en un ave viva?`.split('\n').map(x=>x.split('|'));
+const UI=`Você tem noção de recordes?|Do you know your records?|¿Sabes de récords?
+Seu nome|Your name|Tu nombre
+Jogar sozinho|Play solo|Jugar solo
+Teste seu conhecimento em 10 perguntas, com 20 segundos cada.|Test yourself with 10 questions, 20 seconds each.|Ponte a prueba con 10 preguntas de 20 segundos.
+Jogar agora|Play now|Jugar ya
+Treinar contra bots|Practice against bots|Entrenar contra bots
+Jogar com amigos|Play with friends|Jugar con amigos
+Crie uma sala privada ou entre com o código que recebeu.|Create a private room or join with a code.|Crea una sala privada o entra con un código.
+Mesmas 10 perguntas|Same questions for all|Mismas preguntas para todos
+Criar sala|Create room|Crear sala
+Entrar com código|Join with code|Entrar con código
+Partida ranqueada|Ranked match|Partida clasificatoria
+A única que conta para o ranking, com todos os temas misturados.|The only one that counts for the ranking, all themes mixed.|La única que cuenta para el ranking, con todos los temas.
+Até 10.000 pontos|Up to 10,000 points|Hasta 10.000 puntos
+Jogar valendo|Play ranked|Jugar clasificatoria
+Ver ranking|See ranking|Ver ranking
+Dupla na mesma tela|Two on one screen|Dúo en la misma pantalla
+Co-op: vocês dois chutam e o melhor palpite pontua para o time.|Co-op: you both guess and the best one scores.|Cooperativo: ambos apuestan y puntúa el mejor.
+2 pessoas, 1 aparelho|2 people, 1 device|2 personas, 1 aparato
+Jogar em dupla|Play as a duo|Jugar en dúo
+Estatísticas|Statistics|Estadísticas
+ESTATÍSTICAS|STATS|ESTADÍSTICAS
+Vitórias, sequência de dias, média de pontos e sua evolução.|Wins, day streak, average and progress.|Victorias, racha, promedio y progreso.
+Ver meu desempenho|See my stats|Ver mi desempeño
+partidas jogadas|matches played|partidas jugadas
+Como jogar|How to play|Cómo jugar
+Digite um número em até 20 segundos. Cada pergunta vale até 1.000 pontos: quanto mais perto e mais rápido, maior a nota. A partir de 200% de diferença, vale zero.|Type a number within 20 seconds. Each question is worth up to 1,000 points: closer and faster scores more. 200% off or more scores zero.|Escribe un número en 20 segundos. Cada pregunta vale hasta 1.000 puntos: cuanto más cerca y rápido, más puntos. Con 200% de diferencia, cero.
+Jogo não oficial, sem vínculo com o Guinness World Records.|Unofficial game, not affiliated with Guinness World Records.|Juego no oficial, sin vínculo con Guinness World Records.
+Início|Home|Inicio
+Qual tema você quer jogar?|Which theme?|¿Qué tema quieres?
+Quantidade de perguntas|Number of questions|Cantidad de preguntas
+Tempo por pergunta|Time per question|Tiempo por pregunta
+Cinema, música e internet|Film, music and internet|Cine, música e internet
+Mundo e curiosidades|World and trivia|Mundo y curiosidades
+Esportes|Sports|Deportes
+Tudo|Everything|Todo
+Voltar aos modos|Back to modes|Volver a los modos
+Voltar ao início|Back to home|Volver al inicio
+Voltar|Back|Volver
+Pergunta|Question|Pregunta
+Responda em|Answer in|Responde en
+Seu palpite|Your guess|Tu respuesta
+Jogador|Player|Jugador
+Confirmar|Confirm|Confirmar
+Digite só o número.|Type only the number.|Escribe solo el número.
+Os dois precisam digitar um número.|Both must type a number.|Ambos deben escribir un número.
+Tempo esgotado|Time's up|Se acabó el tiempo
+Na mosca|Bullseye|En el blanco
+Pontos pela proximidade|Points for closeness|Puntos por cercanía
+Longe demais|Too far|Demasiado lejos
+Quando:|When:|Cuándo:
+diferença de|off by|diferencia de
+nenhum|none|ninguno
+Fonte ainda não conferida.|Source not checked yet.|Fuente aún sin verificar.
+Pesquisar na Wikipédia|Search Wikipedia|Buscar en Wikipedia
+Fonte:|Source:|Fuente:
+consultada em|checked on|consultada el
+Próxima pergunta|Next question|Siguiente pregunta
+Ver resultado|See result|Ver resultado
+Fim de partida|Match over|Fin de la partida
+Você bateu seu recorde!|New personal best!|¡Superaste tu récord!
+acertos|hits|aciertos
+Ver ranking geral|See ranking|Ver ranking
+Ranking de hoje|Today's ranking|Ranking de hoy
+Líder de hoje|Today's leader|Líder de hoy
+Ninguém jogou hoje. O primeiro lugar pode ser seu.|Nobody has played today. First place could be yours.|Nadie jugó hoy. El primer puesto puede ser tuyo.
+Zera todo dia à meia-noite (horário de Brasília).|Resets daily at midnight (Brasília time).|Se reinicia a medianoche (hora de Brasilia).
+Recordes de todos os tempos|All-time records|Récords históricos
+Hoje|Today|Hoy
+Carregando…|Loading…|Cargando…
+Suas estatísticas|Your statistics|Tus estadísticas
+Partidas vencidas|Matches won|Partidas ganadas
+Sequência de dias|Day streak|Racha de días
+Média de pontuação|Average score|Puntuación media
+Total de partidas|Total matches|Total de partidas
+Maior pontuação|Best score|Mejor puntuación
+Taxa de vitórias|Win rate|Porcentaje de victorias
+Evolução da pontuação|Score progress|Evolución de puntos
+Código da sala|Room code|Código de sala
+Entrar na sala|Join room|Entrar en la sala
+Sua sala privada|Your private room|Tu sala privada
+Copiar código|Copy code|Copiar código
+Copiar link de convite|Copy invite link|Copiar enlace
+Convide pelo link:|Invite with the link:|Invita con el enlace:
+Começar para todos|Start for everyone|Empezar para todos
+Aguardando quem criou a sala começar.|Waiting for the host to start.|Esperando al anfitrión.
+Sair|Leave|Salir
+perguntas|questions|preguntas
+segundos cada|seconds each|segundos cada una
+segundos|seconds|segundos
+pontos|points|puntos
+na sala|in the room|en la sala
+Vencedor:|Winner:|Ganador:
+Empate em 1º:|Tied for 1st:|Empate en 1º:
+Mandou bem|Nice one|Muy bien
+Quase lá|Almost there|Casi
+Bora na próxima|On to the next|Vamos a la siguiente`.split('\n').map(x=>x.split('|'));
+const UN={bilhões:['billion','mil millones'],milhões:['million','millones'],'milhões de US$':['US$ million','millones de US$'],'bilhões de US$':['US$ billion','miles de millones de US$'],minutos:['minutes','minutos'],jogos:['matches','partidos'],ouros:['golds','oros'],medalhas:['medals','medallas'],Copas:['World Cups','Mundiales'],títulos:['titles','títulos'],rebotes:['rebounds','rebotes'],assistências:['assists','asistencias'],'de média':['average','de promedio'],episódios:['episodes','episodios'],indicações:['nominations','nominaciones'],metros:['metres','metros'],anos:['years','años'],dias:['days','días'],prêmios:['prizes','premios'],elementos:['elements','elementos'],'Bolas de Ouro':["Ballon d'Ors",'Balones de Oro'],finais:['finals','finales'],vitórias:['wins','victorias'],músicas:['songs','canciones'],gols:['goals','goles'],'milhões de km²':['million km²','millones de km²']};
+const FL={pt:["Português","<rect width='30' height='20' fill='#009c3b'/><path d='M15 2l12 8-12 8-12-8z' fill='#ffdf00'/><circle cx='15' cy='10' r='4.5' fill='#002776'/>"],en:["English","<rect width='30' height='20' fill='#fff'/><path d='M0 1h30M0 4h30M0 7h30M0 10h30M0 13h30M0 16h30M0 19h30' stroke='#b22234' stroke-width='1.6'/><rect width='14' height='11' fill='#3c3b6e'/>"],es:["Español","<rect width='30' height='20' fill='#aa151b'/><rect y='5' width='30' height='10' fill='#f1bf00'/>"]};
+let lang=load('lang')||'pt',dict;
+function build(){const k=lang=='en'?0:1;const m=new Map(UI.map(x=>[x[0],x[k+1]]));Object.entries(UN).forEach(([a,b])=>m.set(a,b[k]));Q.forEach((q,n)=>m.set(q[2],TQ[n][k]));const keys=[...m.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const re=new RegExp('(?<![\\p{L}@])('+keys.join('|')+')(?![\\p{L}])','gu');dict=t=>t.replace(re,x=>m.get(x)).replace(/(\d) de (?=\d)/g,k?'$1 de ':'$1 of ').replace(/^de (?=\d)/,k?'de ':'of ').replace(/\baté\b/g,k?'hasta':'until').replace(/dias? seguidos?/,k?'días seguidos':'day streak')}
+const tr=t=>lang=='pt'?t:dict(t);
+function translate(){const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#lg,.nm'))continue;if(n.nodeValue!==n._out)n._pt=n.nodeValue;const v=tr(n._pt);if(v!==n.nodeValue)n.nodeValue=v;n._out=v}document.querySelectorAll('[placeholder]').forEach(e=>{e._ph=e._ph||e.placeholder;const v=tr(e._ph);if(e.placeholder!==v)e.placeholder=v})}
+const flag=k=>`<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true">${FL[k][1]}</svg> ${FL[k][0]}`;
+function menu(){$('lg').innerHTML=`<button aria-haspopup="true" onclick="$('ops').hidden=!$('ops').hidden">${flag(lang)} ▾</button><div id="ops" hidden>${Object.keys(FL).map(k=>`<button aria-current="${k==lang}" onclick="setLang('${k}')">${flag(k)}</button>`).join('')}</div>`}
+function setLang(l){lang=l;store('lang',l);document.documentElement.lang=l;if(l!='pt')build();menu();translate()}
+menu();if(lang!='pt')build();new MutationObserver(translate).observe(document.body,{childList:true,subtree:true,characterData:true});
+visit();home();translate();sync();document.addEventListener('visibilitychange',()=>document.hidden||visit());addEventListener('hashchange',home);
+</script></body></html>
